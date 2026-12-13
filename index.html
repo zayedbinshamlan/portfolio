@@ -231,11 +231,13 @@ img{display:block;max-width:100%}
 .bub.them{align-self:flex-start;background:#E6E6EB;border-end-start-radius:6px}
 .bub.me{align-self:flex-end;background:#2F7BFF;color:#fff;border-end-end-radius:6px}
 .bub a{text-decoration:underline;font-weight:600}
+.bub a.ltr{white-space:nowrap;display:inline-block}
 .typing{align-self:flex-start;background:#E6E6EB;border-radius:19px;padding:12px 14px;display:flex;gap:4px}
 .typing i{width:7px;height:7px;border-radius:50%;background:#9A9AA3;animation:tp 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes tp{0%,100%{opacity:.35}50%{opacity:1}}
-.replies{position:absolute;bottom:0;inset-inline:0;padding:10px 12px 26px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:linear-gradient(transparent,var(--sys) 22%);z-index:4}
+.replies{position:absolute;bottom:0;inset-inline:0;padding:22px 12px 26px;opacity:0;transition:opacity .25s .15s;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:linear-gradient(transparent,var(--sys) 22%);z-index:4}
+.view.open .replies{opacity:1}
 .replies button{background:#fff;border:1px solid var(--line);color:#2F7BFF;font-size:14px;font-weight:500;border-radius:99px;padding:6px 13px}
 .replies button:hover{border-color:#2F7BFF}
 
@@ -950,7 +952,7 @@ img{display:block;max-width:100%}
       'Here you go: <a href="cv.pdf" target="_blank" rel="noopener">my résumé (PDF) ↗</a>'];
     var greet=A?['أهلاً، أنا زايد.','مهندس برمجيات أبني تطبيقات الجوال وأنظمتها الخلفية.','كيف أقدر أساعدك؟']:['Hi, I’m Zayed.','A software engineer building mobile apps and their backends.','How can I help?'];
     return {t:'#2F7BFF',html:html,after:function(v){
-      var th=v.querySelector('.thread'), sc=v.querySelector('.scroll');
+      var th=v.querySelector('.thread'), sc=v.querySelector('.scroll'), rp=v.querySelector('.replies'); if(rp) v.appendChild(rp);
       function bub(cls,h,delay){ return new Promise(function(res){ setTimeout(function(){
         var ty=null; if(cls==='them'){ ty=document.createElement('div'); ty.className='typing'; ty.innerHTML='<i></i><i></i><i></i>'; th.appendChild(ty); sc.scrollTop=sc.scrollHeight; }
         setTimeout(function(){ if(ty) ty.remove(); var b=document.createElement('div'); b.className='bub '+cls; b.innerHTML=h; th.appendChild(b); requestAnimationFrame(function(){b.classList.add('in')}); sc.scrollTop=sc.scrollHeight; res(); }, cls==='them'&&!reduce?650:0);
